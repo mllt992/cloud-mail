@@ -6,14 +6,14 @@ keep_vars = true
 [observability]
 enabled = true
 
-#[[d1_databases]]
-#binding = "db"			# D1 binding name; do not change
-#database_name = ""		# D1 database name
-#database_id = ""		# D1 database id
+[[d1_databases]]
+binding = "db"			# D1 binding name; do not change
+database_name = "mail"		# D1 database name
+database_id = "8c5d61c3-ef78-4f96-911f-6de5c5c18b8d"
 
-#[[kv_namespaces]]
-#binding = "kv"			# KV binding name; do not change
-#id = ""					# KV namespace id
+[[kv_namespaces]]
+binding = "kv"			# KV binding name; do not change
+id = "60363155000c4ab3aca670b2ec971d9f"
 
 #[[r2_buckets]]
 #binding = "r2"			# R2 binding name; do not change
@@ -47,13 +47,14 @@ new_sqlite_classes = ["MailHub"]
 
 
 [vars]
-#ai_model = ""			# AI model; defaults to @cf/meta/llama-3.1-8b-instruct-fast
-#analysis_cache = false			# Enable analytics cache
-#orm_log = false			# SQL logging
-#domain = []				# Mail domains; multiple allowed, e.g. ["example1.com","example2.com"]
-#admin = ""					# Admin email, e.g. admin@example.com
+ai_model = "@cf/meta/llama-3.1-8b-instruct-fast"
+analysis_cache = false
+orm_log = false
+domain = ["mllt.vip","edu.mllt.vip","cc.mllt.vip","us.mllt.vip","de.mllt.vip","open.mllt.vip","free.mllt.vip"]
+admin = "xrilang@mllt.vip"
+project_link = false
 #password = ""				# Admin password; used on init if the admin user does not exist
-#jwt_secret = ""			# JWT secret; any random string
+#jwt_secret = ""			# Set via `wrangler secret put jwt_secret`, do not commit
 
 [build]
 command = "pnpm --prefix ../mail-vue install && pnpm --prefix ../mail-vue run build"
