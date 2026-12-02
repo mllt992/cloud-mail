@@ -47,14 +47,14 @@ new_sqlite_classes = ["MailHub"]
 
 
 [vars]
-ai_model = "@cf/meta/llama-3.1-8b-instruct-fast"
-analysis_cache = false
-orm_log = false
-domain = ["mllt.vip","edu.mllt.vip","cc.mllt.vip","us.mllt.vip","de.mllt.vip","open.mllt.vip","free.mllt.vip"]
-admin = "xrilang@mllt.vip"
-project_link = false
+# 运行时变量保留在 Cloudflare 仪表盘（keep_vars = true 会在部署时保留），不入库
+#ai_model = ""			# AI model; defaults to @cf/meta/llama-3.1-8b-instruct-fast
+#analysis_cache = false			# Enable analytics cache
+#orm_log = false			# SQL logging
+#domain = []				# Mail domains; multiple allowed, e.g. ["example1.com","example2.com"]
+#admin = ""					# Admin email, e.g. admin@example.com
 #password = ""				# Admin password; used on init if the admin user does not exist
-#jwt_secret = ""			# Set via `wrangler secret put jwt_secret`, do not commit
+#jwt_secret = ""			# JWT secret; any random string
 
 [build]
 command = "pnpm --prefix ../mail-vue install && pnpm --prefix ../mail-vue run build"
